@@ -9,7 +9,7 @@ namespace BetterAmongUs.Data;
 internal static class SettingsSaveManager
 {
     private const string VANILLA_KEY = "Vanilla.Options";
-    private const string GAME_MODE_LEY = "Vanilla.GameMode";
+    private const string GAME_MODE_KEY = "Vanilla.GameMode";
 
     private static string SavesFolder => Path.Combine(BetterDataManager.Folders.settingsFolderPath, "Saves");
 
@@ -44,7 +44,7 @@ internal static class SettingsSaveManager
             {
                 var bytes = manager.gameOptionsFactory.ToBytes(manager.CurrentGameOptions, false);
                 file.Settings[VANILLA_KEY] = Convert.ToBase64String(bytes.ToArray());
-                file.Settings[GAME_MODE_LEY] = (int)manager.currentGameMode;
+                file.Settings[GAME_MODE_KEY] = (int)manager.currentGameMode;
             }
 
             file.Save();
@@ -82,7 +82,7 @@ internal static class SettingsSaveManager
             var current = BetterDataManager.Files.BetterGameSettingsFile;
             foreach (var kvp in file.Settings)
             {
-                if (kvp.Key == BetterGameSettingsFile.SETTINGS_VERSION_KEY || kvp.Key == VANILLA_KEY || kvp.Key == GAME_MODE_LEY) continue;
+                if (kvp.Key == BetterGameSettingsFile.SETTINGS_VERSION_KEY || kvp.Key == VANILLA_KEY || kvp.Key == GAME_MODE_KEY) continue;
                 current.Settings[kvp.Key] = kvp.Value;
             }
             current.Save();
@@ -99,7 +99,7 @@ internal static class SettingsSaveManager
                 if (GameState.IsHost && GameState.IsLobby)
                 {
                     var manager = GameOptionsManager.Instance;
-                    bool sameMode = !file.Settings.TryGetValue(GAME_MODE_LEY, out var mode) || mode is not int modeInt || modeInt == (int)manager.currentGameMode;
+                    bool sameMode = !file.Settings.TryGetValue(GAME_MODE_KEY, out var mode) || mode is not int modeInt || modeInt == (int)manager.currentGameMode;
                     if (sameMode)
                     {
                         var opts = manager.gameOptionsFactory.FromBytes(Convert.FromBase64String(base64));

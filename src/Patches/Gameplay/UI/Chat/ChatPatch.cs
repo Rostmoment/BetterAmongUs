@@ -199,14 +199,6 @@ internal static class ChatPatch
             }
         }
     }
-    // Log chat messages to console
-    [HarmonyPatch(typeof(ChatController), nameof(ChatController.AddChat))]
-    [HarmonyPostfix]
-    private static void ChatController_AddChat_Postfix(ChatController __instance, PlayerControl sourcePlayer, string chatText)
-    {
-        // Log chat publicly if player is alive, privately if dead
-        BAUPlugin.Logger.LogPrivate($"{sourcePlayer.Data.PlayerName} -> {chatText}", "ChatLog");
-    }
 
     [HarmonyPatch(typeof(ChatController), nameof(ChatController.SetChatBubbleName))]
     [HarmonyPostfix]
