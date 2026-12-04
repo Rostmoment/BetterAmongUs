@@ -49,6 +49,11 @@ internal sealed class BetterDataFile : AbstractJsonFile
     internal bool TryGetCheatInfo(NetworkedPlayerInfo data, out (string title, string hexColor) info)
     {
         info = ("", "");
+        if (BetterDataManager.PlayerIsInWhiteList(data.FriendCode, data.GetHashPuid()))
+        {
+            return false;
+        }
+        
 
         if (SickoData.Any(info => info.CheckPlayerData(data)))
         {

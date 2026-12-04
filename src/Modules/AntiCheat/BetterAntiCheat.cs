@@ -47,6 +47,11 @@ internal static class BetterAntiCheat
         {
             foreach (var player in BAUPlugin.AllPlayerControls)
             {
+                if (BetterDataManager.PlayerIsInWhiteList(player.Data.FriendCode, player.GetHashPuid()))
+                {
+                    continue;
+                }
+
                 if (BetterDataManager.Files.BetterDataFile.SickoData.Any(info => info.CheckPlayerData(player.Data)))
                 {
                     string reason = TranslationStrings.AntiCheat_Reason_SickoMenuUser.LocalizedString;

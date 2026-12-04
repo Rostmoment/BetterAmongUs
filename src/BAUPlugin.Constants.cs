@@ -50,6 +50,18 @@ internal partial class BAUPlugin
                                                       """;
 
         /// <summary>
+        /// Example of comment for WhiteNameList file.
+        /// </summary>
+        internal const string WHITE_NAME_LIST_CONTENT = """
+                                                      // Example white listed player name regex patterns
+                                                      // Each pattern on a new line
+                                                      // 
+                                                      // ^TNT$
+                                                      // ^hyde$
+                                                      // ^[\P{IsBasicLatin}\s]+$
+                                                      """;
+
+        /// <summary>
         /// Legacy example comment for BanNameList file.
         /// </summary>
         internal const string BAN_NAME_LIST_CONTENT_LEGACY = """

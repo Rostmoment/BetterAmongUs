@@ -61,7 +61,7 @@ internal static class PlayerJoinAndLeftPatch
                 if (player != null)
                 {
                     if (TextFileHandler.CompareStringMatch(BetterDataManager.Files.banPlayerListFilePath,
-                            [player.Data.FriendCode, player.GetHashPuid()]))
+                            [player.Data.FriendCode, player.GetHashPuid()]) && !BetterDataManager.PlayerIsInWhiteList(player.Data.FriendCode, player.GetHashPuid()))
                     {
                         player.Kick(true, TranslationStrings.AntiCheat_BanPlayerListMessage.LocalizedString, bypassDataCheck: true);
                         yield break;

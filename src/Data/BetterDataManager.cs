@@ -1,5 +1,6 @@
 ﻿using BetterAmongUs.Data.Config;
 using BetterAmongUs.Data.Json;
+using BetterAmongUs.Modules;
 using BetterAmongUs.Utilities;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -103,6 +104,11 @@ internal static class BetterDataManager
         internal static readonly string banNameListFilePath = Path.Combine(Folders.saveInfoFolderPath, "BanNameList.txt");
 
         /// <summary>
+        /// File containing white list player names.
+        /// </summary>
+        internal static readonly string whiteNameListFilePath = Path.Combine(Folders.saveInfoFolderPath, "WhiteNameList.txt");
+
+        /// <summary>
         /// Legacy file containing banned words/patterns.
         /// </summary>
         internal static readonly string banWordListFilePath_Legacy = Path.Combine(Folders.saveInfoFolderPath, "BanWordList.txt");
@@ -120,7 +126,8 @@ internal static class BetterDataManager
     [
         Files.banPlayerListFilePath,
         Files.banNameListFilePath,
-        Files.banChatListFilePath
+        Files.banChatListFilePath,
+        Files.whiteNameListFilePath
     ];
 
     /// <summary>
@@ -195,6 +202,10 @@ internal static class BetterDataManager
             else if (path == Files.banChatListFilePath)
             {
                 writer.WriteLine(BAUPlugin.Constants.BAN_CHAT_LIST_CONTENT);
+            }
+            else if (path == Files.whiteNameListFilePath)
+            {
+                writer.WriteLine(BAUPlugin.Constants.WHITE_NAME_LIST_CONTENT);
             }
         }
     }
@@ -440,6 +451,21 @@ internal static class BetterDataManager
                 File.AppendAllText(Files.banPlayerListFilePath, Environment.NewLine + newText);
             }
         }
+    }
+
+    /// <summary>
+    /// Returns true if player is in white list
+    /// </summary>
+    /// <param name="player"></param>
+    /// <returns></returns>
+    internal static bool PlayerIsInWhiteList(string friendCode = "", string hashPUID = "")
+    {
+        if (!File.Exists(Files.whiteNameListFilePath))
+        {
+            return false;
+        }
+        // Check if either the friend code or hashed PUID is present in the whitelist
+        return TextFileHandler.CompareStringMatch(BetterDataManager.Files.whiteNameListFilePath, [friendCode, hashPUID]);
     }
 
     /// <summary>
