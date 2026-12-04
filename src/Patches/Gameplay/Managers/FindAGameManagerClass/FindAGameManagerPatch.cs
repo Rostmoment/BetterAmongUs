@@ -1,4 +1,5 @@
-﻿using BetterAmongUs.Utilities;
+﻿using BetterAmongUs.Modules;
+using BetterAmongUs.Utilities;
 using HarmonyLib;
 using InnerNet;
 using TMPro;
@@ -114,6 +115,12 @@ internal static class FindAGameManagerPatch
             Transform child = container.transform.Find("Container");
             Transform tmproObject = child.Find("TrueHostName_TMP");
 
+            if (!child.gameObject.activeInHierarchy)
+            {
+                BAUPlugin.Logger.Warning($"Container is not active: {container?.gameListing?.TrueHostName}", container?.gameListing?.GameId.ToString());
+                continue;
+            }
+
             TMP_Text? tmpro = null;
 
             if (tmproObject != null)
@@ -123,15 +130,22 @@ internal static class FindAGameManagerPatch
 
             if (tmpro == null)
             {
+                BAUPlugin.Logger.Log($"Container is active: {child.gameObject.activeInHierarchy}");
                 tmpro = CreateNewTextMeshPro(child);
+
+                Renderer m_renderer = (Renderer)AccessTools.Property(typeof(TextMeshPro), "m_renderer").GetValue(tmpro);
+                BAUPlugin.Logger.Log($"Renderer is alive: {m_renderer != null}");
             }
 
+
+            BAUPlugin.Logger.Log($"Container font exist: {(container.capacity.font != null)}", "Before");
             if (tmpro != null)
             {
                 tmpro.font = container.capacity?.font;
                 tmpro.fontSize = 3f;
                 tmpro.text = FormatGameInfoText(container.gameListing);
             }
+            BAUPlugin.Logger.Log($"Container font exist: {(container.capacity.font != null)}", "After");
         }
     }
 
