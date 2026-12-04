@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
+namespace BetterAmongUs.Patches.Client.Dkeks;
 
 [HarmonyPatch]
 internal static class FreePlayPopoverPatch
