@@ -175,13 +175,30 @@ internal static class ChatPatch
             __instance.freeChatField.textArea.outputText.color = Color.black;
         }
 
-        // Ctrl+x to cut text to clipboard
+        /*
+         * Keyboard shortcuts
+         * CTRL + X for cutting text
+         * CTRL + C for copying text
+         * CTRL + Backspace for clearing text
+         * Up/Down arrows for chat history navigation
+         */
         if (__instance.IsOpenOrOpening)
         {
-            if ((Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) && Input.GetKeyDown(KeyCode.X))
+            if ((Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)))
             {
-                ClipboardHelper.PutClipboardString(__instance.freeChatField.textArea.text);
-                __instance.freeChatField.textArea.SetText("");
+                if (Input.GetKeyDown(KeyCode.X))
+                {
+                    ClipboardHelper.PutClipboardString(__instance.freeChatField.textArea.text);
+                    __instance.freeChatField.textArea.SetText("");
+                }
+                if (Input.GetKeyDown(KeyCode.C))
+                {
+                    ClipboardHelper.PutClipboardString(__instance.freeChatField.textArea.text);
+                }
+                if (Input.GetKeyDown(KeyCode.Backspace))
+                {
+                    __instance.freeChatField.textArea.SetText("");
+                }
             }
             // Up arrow for chat history navigation
             if (Input.GetKeyDown(KeyCode.UpArrow) && ChatHistory.Any())
